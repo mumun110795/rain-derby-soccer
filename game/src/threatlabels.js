@@ -1,37 +1,31 @@
-// threatlabels.js — the tags that make a threat exist: every danger on
-// the pitch is labelled with its intent, its distance or state, and the
-// counter that answers it. A tag is a small panel on a leader line from
-// the player it names; the UI layer draws tags, never players.
-
-import { PANEL, TEXT, MUTED } from './config.js';
-import { txt } from './hud.js';
-
-// tag(ctx, anchorX, anchorY, boxX, boxY, colour, title, lines)
-// Draws a dot on the anchor, a leader line to the box's nearest edge,
-// and the box with a coloured title line over smaller detail lines.
-export function tag(ctx, anchorX, anchorY, boxX, boxY, colour, title, lines) {
-  const w = Math.max(...[title, ...lines].map((s) => s.length)) * 6.4 + 22;
-  const h = 30 + lines.length * 15;
-  ctx.strokeStyle = colour;
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(anchorX, anchorY);
-  ctx.lineTo(boxX + w / 2, anchorY < boxY ? boxY : boxY + h);
-  ctx.stroke();
-  ctx.fillStyle = colour;
-  ctx.beginPath();
-  ctx.arc(anchorX, anchorY, 3.4, 0, Math.PI * 2);
-  ctx.fill();
+// threatlabels.js — the labelled threats: every threat on the pitch carries
+// its intent, its distance or state, and its counter, as a chip row. The
+// labels are interface; the players they name are painted in the artwork.
+// Drawn by render.js through this helper: tag + who/intent + distance +
+// counter on one row, inside a dark strip.
+export function threatRow(ctx, x, y, w, threat) {
   ctx.save();
-  ctx.globalAlpha = 0.92;
-  ctx.fillStyle = PANEL;
-  ctx.strokeStyle = colour;
-  ctx.lineWidth = 1.2;
+  ctx.fillStyle = 'rgba(8, 12, 20, 0.9)';
   ctx.beginPath();
-  ctx.roundRect(boxX, boxY, w, h, 7);
+  ctx.roundRect(x, y, w, 30, 8);
   ctx.fill();
+  ctx.strokeStyle = threat.accent;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, 30, 8);
   ctx.stroke();
+  ctx.font = '800 13px system-ui, sans-serif';
+  ctx.fillStyle = threat.accent;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(threat.tag, x + 10, y + 16);
+  ctx.font = '700 13px system-ui, sans-serif';
+  ctx.fillStyle = '#f5f0e6';
+  ctx.fillText(`${threat.who} · ${threat.intent}`, x + 96, y + 16);
+  ctx.font = '400 12px system-ui, sans-serif';
+  ctx.fillStyle = '#9aa7b8';
+  const right = `${threat.dist} — COUNTER: ${threat.counter}`;
+  ctx.textAlign = 'right';
+  ctx.fillText(right, x + w - 10, y + 16);
   ctx.restore();
-  txt(ctx, title, boxX + 11, boxY + 20, 13, colour, 'left', 800);
-  lines.forEach((s, i) => txt(ctx, s, boxX + 11, boxY + 38 + i * 15, 11.5, i === lines.length - 1 ? TEXT : MUTED, 'left', i === lines.length - 1 ? 700 : 400));
 }

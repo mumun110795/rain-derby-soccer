@@ -1,34 +1,54 @@
-// input.js — keyboard and mouse for the live match. Arrows and WASD
-// steer the controlled Harbour player, SPACE plays the priced through
-// pass, K shoots, SHIFT sprints, and a click on a team-mate passes to
-// him (a click elsewhere sends the controlled player running there).
+// input.js — keyboard and mouse state for the live match: WASD or arrows to
+// dribble, Shift to sprint, SPACE for a priced through pass, K to shoot,
+// a click passes to the nearest painted anchor.
+export function createInput() {
+  return { keys: new Set(), clicks: [] };
+}
 
-export function createInput(canvas) {
-  const input = { x: 0, y: 0, pass: false, shoot: false, sprint: false, click: null };
-  const keys = new Set();
-  const update = () => {
-    input.x = (keys.has('arrowright') || keys.has('d') ? 1 : 0) - (keys.has('arrowleft') || keys.has('a') ? 1 : 0);
-    input.y = (keys.has('arrowdown') || keys.has('s') ? 1 : 0) - (keys.has('arrowup') || keys.has('w') ? 1 : 0);
-    input.sprint = keys.has('shift');
-  };
-  window.addEventListener('keydown', (e) => {
-    const k = e.key.toLowerCase();
-    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
-    if (k === ' ') { input.pass = true; return; }
-    if (k === 'k') { input.shoot = true; return; }
-    keys.add(k);
-    update();
+export function bindInput(input, canvas) {
+  addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+    input.keys.add(e.code);
   });
-  window.addEventListener('keyup', (e) => {
-    keys.delete(e.key.toLowerCase());
-    update();
-  });
+  addEventListener('keyup', (e) => input.keys.delete(e.code));
   canvas.addEventListener('pointerdown', (e) => {
     const r = canvas.getBoundingClientRect();
-    input.click = {
-      x: ((e.clientX - r.left) / r.width) * canvas.width,
-      y: ((e.clientY - r.top) / r.height) * canvas.height,
-    };
+    input.clicks.push({
+      x: ((e.clientX - r.left) * canvas.width) / r.width,
+      y: ((e.clientY - r.top) * canvas.height) / r.height,
+    });
   });
-  return input;
+}
+
+function readAxes(input) {
+  let x = 0;
+  let y = 0;
+  if (input.keys.has('KeyA') || input.keys.has('ArrowLeft')) x -= 1;
+  if (input.keys.has('KeyD') || input.keys.has('ArrowRight')) x += 1;
+  if (input.keys.has('KeyW') || input.keys.has('ArrowUp')) y -= 1;
+  if (input.keys.has('KeyS') || input.keys.has('ArrowDown')) y += 1;
+  return { x, y };
+}
+
+// Once per step: read the edge-triggered actions (SPACE, K, click) and the
+// held axes. Reading an action consumes it.
+export function readInput(input) {
+  const out = {
+    axes: readAxes(input),
+    sprint: input.keys.has('ShiftLeft') || input.keys.has('ShiftRight'),
+    pass: false,
+    shoot: false,
+    click: null,
+  };
+  if (input.keys.has('Space')) {
+    input.keys.delete('Space');
+    out.pass = true;
+  }
+  if (input.keys.has('KeyK')) {
+    input.keys.delete('KeyK');
+    out.shoot = true;
+  }
+  const click = input.clicks.shift();
+  if (click) out.click = click;
+  return out;
 }

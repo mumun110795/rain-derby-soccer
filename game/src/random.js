@@ -1,6 +1,6 @@
-// random.js — a seeded random source. Every random choice in Rain Derby
-// (rain streaks, brush strokes, the live match) flows from one seed, so a
-// scene renders the same way every time it is asked for.
+// random.js — one seeded random source. Every random choice in RAIN DERBY
+// (the live match's shot outcomes, the pass lanes it offers) flows from a
+// single seed, so a scene renders the same way every time it is asked for.
 
 // mulberry32: a small, fast, well-mixed 32-bit generator.
 export function mulberry32(seed) {
@@ -14,7 +14,7 @@ export function mulberry32(seed) {
   };
 }
 
-// A generator plus the small helpers the painters reach for.
+// A generator plus the small helpers the match reaches for.
 export function rng(seed) {
   const next = mulberry32(seed);
   return {
