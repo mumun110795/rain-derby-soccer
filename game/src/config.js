@@ -23,7 +23,7 @@ export const BALL_AT = {
   cover: { x: 715, y: 543 },
   kickoff: { x: 640, y: 414 },
   counter: { x: 1215, y: 520 },
-  receipt: { x: 1216, y: 482 },
+  receipt: { x: 1215, y: 501 },
 };
 
 // Painted-player anchors on the kickoff pitch, in pixels: the positions the
