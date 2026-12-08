@@ -3,10 +3,10 @@
   "phase": "dev",
   "kit": "/home/hatch/workspace/makefun/kits/best-soccer-game-20261207-1600-dl/best-soccer-game-20261207-1600-kit",
   "repo": "/home/hatch/workspace/makefun/rain-derby-repo",
-  "commit": "worktree@c5a64d4d4abf",
+  "commit": "worktree@ba3a2d87b1e8",
   "source": "worktree",
   "source_bundle": false,
-  "received_at": "2026-12-08T13:26:33.512Z",
+  "received_at": "2026-12-08T14:17:45.280Z",
   "transcripts": "/home/hatch/workspace/makefun/rain-derby-repo/transcript-bundle.tar.gz",
   "env_file": null,
   "checks": [
@@ -23,7 +23,7 @@
       "phase": "intake",
       "title": "Competition is not taking entries",
       "status": "pass",
-      "reason": "now (2026-12-08T13:26:33.512Z) is between the opening, 2026-12-07T16:00:00.000Z, and the entry deadline, 2026-12-08T16:00:00.000Z; the site also checks the competition is open when you submit",
+      "reason": "now (2026-12-08T14:17:45.280Z) is between the opening, 2026-12-07T16:00:00.000Z, and the entry deadline, 2026-12-08T16:00:00.000Z; the site also checks the competition is open when you submit",
       "fix": null
     },
     {
@@ -31,7 +31,7 @@
       "phase": "local",
       "title": "Repository within the intake caps",
       "status": "pass",
-      "reason": "54 files, 10,505,318 bytes at worktree@c5a64d4d4abf: within the intake's caps (each file at most 100 MiB, at most 100,000 entries, the archive at most 1 GiB and the repository at most 512 MiB)",
+      "reason": "54 files, 11,723,722 bytes at worktree@ba3a2d87b1e8: within the intake's caps (each file at most 100 MiB, at most 100,000 entries, the archive at most 1 GiB and the repository at most 512 MiB)",
       "fix": null
     },
     {
@@ -63,7 +63,7 @@
       "phase": "local",
       "title": "The dossier your program wrote, within the gate's cap",
       "status": "pass",
-      "reason": "out/dossier.json is 1,268,225 bytes, within the 1,572,864 bytes (1536 KiB) best-soccer-game-20261207-1600's gate takes (the file as your last run wrote it: after a change, run again and check again)",
+      "reason": "out/dossier.json is 1,268,173 bytes, within the 1,572,864 bytes (1536 KiB) best-soccer-game-20261207-1600's gate takes (the file as your last run wrote it: after a change, run again and check again)",
       "fix": null
     },
     {
@@ -79,7 +79,7 @@
       "phase": "transcripts",
       "title": "No transcripts parsed",
       "status": "pass",
-      "reason": "3 agent sessions parsed (3 muse-app)",
+      "reason": "4 agent sessions parsed (4 muse-app)",
       "fix": null
     },
     {
@@ -87,7 +87,7 @@
       "phase": "transcripts",
       "title": "Sessions handed over, not recorded",
       "status": "pass",
-      "reason": "every session is a log a harness recorded or a file exported from its record (3 sessions)",
+      "reason": "every session is a log a harness recorded or a file exported from its record (4 sessions)",
       "fix": null
     },
     {
@@ -95,7 +95,7 @@
       "phase": "transcripts",
       "title": "Transcripts are malformed or name no harness",
       "status": "pass",
-      "reason": "3 sessions, 685 messages: every timestamp present and in order, 338 tool results each answering its own earlier call; 1 tool call without a result (a hosted tool, or still running when the transcripts were taken)",
+      "reason": "4 sessions, 1528 messages: every timestamp present and in order, 666 tool results each answering its own earlier call; 1 tool call without a result (a hosted tool, or still running when the transcripts were taken)",
       "fix": null
     },
     {
@@ -103,7 +103,7 @@
       "phase": "transcripts",
       "title": "Transcript activity outside the window",
       "status": "pass",
-      "reason": "all 607 timestamps lie between the opening at 2026-12-07T16:00:00.000Z and the receipt at 2026-12-08T13:26:33.512Z",
+      "reason": "all 1438 timestamps lie between the opening at 2026-12-07T16:00:00.000Z and the receipt at 2026-12-08T14:17:45.280Z",
       "fix": null
     },
     {
@@ -135,7 +135,7 @@
       "phase": "transcripts",
       "title": "Too few assistant turns with text or thinking",
       "status": "pass",
-      "reason": "249 assistant turns with text or thinking, at least 5 required",
+      "reason": "608 assistant turns with text or thinking, at least 5 required",
       "fix": null
     },
     {
@@ -143,7 +143,7 @@
       "phase": "transcripts",
       "title": "Usage records missing or impossible",
       "status": "pass",
-      "reason": "28 usage records, each priced to a known model",
+      "reason": "132 usage records, each priced to a known model",
       "fix": null
     },
     {
@@ -151,7 +151,7 @@
       "phase": "transcripts",
       "title": "No file revised across assistant messages",
       "status": "pass",
-      "reason": "game/src/config.js takes its final content from 4 messages that write or edit it (the entrypoint main.ts from 1), at least 2 required",
+      "reason": "game/src/config.js takes its final content from 5 messages that write or edit it (the entrypoint main.ts from 1), at least 2 required",
       "fix": null
     },
     {
@@ -224,7 +224,8 @@
     "the files of /home/hatch/workspace/makefun/rain-derby-repo as they are were checked, not a commit: the site takes the commit you submit",
     "gitleaks is not installed: the transcripts were redacted with the built-in rules only (the site also runs gitleaks; a secret only gitleaks finds could change authorship)",
     "transcripts: authored, two denominators: the score's (authorship 24) is 1417 of 1438 counted lines (98.5%: 1417 authored, 0 copied, 0 pasted, 0 read, 21 absent; left out: 99 kit starter lines, matched against this kit's files); over the whole deliverable, nothing left out as the kit's, it is 1463 of 1537 counted lines (95.1%: 1463 authored, 10 copied, 0 pasted, 43 read, 21 absent). The site leaves out only the lines its own kit hands out, so a starter line it does not match counts there: keep the share above the bar under both",
-    "grading is the server's, not check's: there is no local grade of this competition, the server grades every entry, and the entry's status shows its score (RULES.txt, Before you submit)"
+    "grading is the server's, not check's: there is no local grade of this competition, the server grades every entry, and the entry's status shows its score (RULES.txt, Before you submit)",
+    "this kit copy is level 162 and https://make.fun is at level 166: a current kit reads, bundles or sends what this copy cannot. Download it again, from the directory that holds best-soccer-game-20261207-1600-kit/: curl -sSL \"https://make.fun/c/best-soccer-game-20261207-1600/kit\" | tar xz"
   ],
   "ok": true
 }
