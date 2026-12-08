@@ -1,26 +1,33 @@
-// serve.ts — a tiny static server for trying the game locally:
-//   node serve.ts   then open http://localhost:8080
-// It serves game/ and nothing else, with no network calls of its own.
-
+// serve.ts — a tiny static server for local RAIN DERBY work: serves game/
+// on a port (default 8080, --port=8091 to pick another) so the screenshots
+// can be rendered in a headless browser. Node 22 stdlib only; a local tool,
+// not part of the entry.
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, statSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(fileURLToPath(new URL('.', import.meta.url)), 'game');
-const TYPES: Record<string, string> = {
-  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
-  '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg',
+const root = resolve(fileURLToPath(new URL('game', import.meta.url)));
+const portArg = process.argv.find((a) => a.startsWith('--port='));
+const port = portArg ? Number.parseInt(portArg.slice(7), 10) : 8080;
+const MIME: Record<string, string> = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.json': 'application/json',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.css': 'text/css',
 };
-
-createServer((req, res) => {
-  const path = (req.url ?? '/').split('?')[0];
-  const rel = path === '/' ? 'index.html' : path.replace(/^\/+/, '');
-  const file = join(root, rel);
-  if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) {
-    res.writeHead(404).end('not found');
+createServer(async (req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://127.0.0.1').pathname);
+  const target = resolve(join(root, pathname === '/' ? 'index.html' : pathname));
+  if (!target.startsWith(root + sep) || !existsSync(target)) {
+    res.writeHead(404);
+    res.end('not found');
     return;
   }
-  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
-  res.end(readFileSync(file));
-}).listen(8080, () => console.log('Rain Derby at http://localhost:8080'));
+  res.writeHead(200, { 'content-type': MIME[extname(target)] ?? 'application/octet-stream' });
+  res.end(await readFile(target));
+}).listen(port, '127.0.0.1', () => console.log(`RAIN DERBY serving game/ on http://127.0.0.1:${port}`));
